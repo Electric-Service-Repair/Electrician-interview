@@ -3,31 +3,30 @@ import type { UserProgress } from '../types';
 // SRS Algorithm Constants
 const DEFAULT_EASE_FACTOR = 2.5;
 const MIN_EASE_FACTOR = 1.3;
-const MIN_PERFORMANCE_FOR_PROGRESS = 3;
 const INITIAL_INTERVAL = 1;
 const SECOND_INTERVAL = 6;
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const SUCCESS_THRESHOLD = 3;
+const MAX_PERFORMANCE_RATING = 5;
+const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 
-// Ease Factor Calculation Constants
-const EASE_FACTOR_ADJUSTMENT_BASE = 0.1;
-const PERFORMANCE_MAX = 5;
-const EASE_FACTOR_COEFF_1 = 0.08;
-const EASE_FACTOR_COEFF_2 = 0.02;
-
-// Score Thresholds
-const SCORE_THRESHOLD_5 = 90;
-const SCORE_THRESHOLD_4 = 70;
-const SCORE_THRESHOLD_3 = 50;
-const SCORE_THRESHOLD_2 = 30;
-const SCORE_THRESHOLD_1 = 10;
+// Performance Score Thresholds
+const SCORE_THRESHOLDS = {
+  EXCELLENT: 90,
+  GOOD: 70,
+  PASS: 50,
+  POOR: 30,
+  BAD: 10,
+};
 
 // Performance Ratings
-const PERFORMANCE_5 = 5;
-const PERFORMANCE_4 = 4;
-const PERFORMANCE_3 = 3;
-const PERFORMANCE_2 = 2;
-const PERFORMANCE_1 = 1;
-const PERFORMANCE_0 = 0;
+const PERFORMANCE_RATINGS = {
+  EXCELLENT: 5,
+  GOOD: 4,
+  PASS: 3,
+  POOR: 2,
+  BAD: 1,
+  FAIL: 0,
+};
 
 export const calculateNextReview = (
   performance: number, // 0 to 5
@@ -39,7 +38,7 @@ export const calculateNextReview = (
     repetitions = 0
   } = previousProgress || {};
 
-  if (performance >= MIN_PERFORMANCE_FOR_PROGRESS) {
+  if (performance >= SUCCESS_THRESHOLD) {
     if (repetitions === 0) {
       interval = INITIAL_INTERVAL;
     } else if (repetitions === 1) {
@@ -53,13 +52,13 @@ export const calculateNextReview = (
     interval = INITIAL_INTERVAL;
   }
 
-  // EF' = EF + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))
-  const q = performance;
-  easeFactor = easeFactor + (EASE_FACTOR_ADJUSTMENT_BASE - (PERFORMANCE_MAX - q) * (EASE_FACTOR_COEFF_1 + (PERFORMANCE_MAX - q) * EASE_FACTOR_COEFF_2));
+  // SM-2 Algorithm for updating ease factor
+  // EF = EF + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02))
+  easeFactor = easeFactor + (0.1 - (MAX_PERFORMANCE_RATING - performance) * (0.08 + (MAX_PERFORMANCE_RATING - performance) * 0.02));
 
   if (easeFactor < MIN_EASE_FACTOR) easeFactor = MIN_EASE_FACTOR;
 
-  const nextReview = Date.now() + interval * MS_PER_DAY;
+  const nextReview = Date.now() + interval * MILLISECONDS_PER_DAY;
 
   return {
     questionId: previousProgress?.questionId || '',
@@ -71,10 +70,10 @@ export const calculateNextReview = (
 };
 
 export const scoreToPerformance = (score: number): number => {
-  if (score >= SCORE_THRESHOLD_5) return PERFORMANCE_5;
-  if (score >= SCORE_THRESHOLD_4) return PERFORMANCE_4;
-  if (score >= SCORE_THRESHOLD_3) return PERFORMANCE_3;
-  if (score >= SCORE_THRESHOLD_2) return PERFORMANCE_2;
-  if (score >= SCORE_THRESHOLD_1) return PERFORMANCE_1;
-  return PERFORMANCE_0;
+  if (score >= SCORE_THRESHOLDS.EXCELLENT) return PERFORMANCE_RATINGS.EXCELLENT;
+  if (score >= SCORE_THRESHOLDS.GOOD) return PERFORMANCE_RATINGS.GOOD;
+  if (score >= SCORE_THRESHOLDS.PASS) return PERFORMANCE_RATINGS.PASS;
+  if (score >= SCORE_THRESHOLDS.POOR) return PERFORMANCE_RATINGS.POOR;
+  if (score >= SCORE_THRESHOLDS.BAD) return PERFORMANCE_RATINGS.BAD;
+  return PERFORMANCE_RATINGS.FAIL;
 };
