@@ -1,5 +1,5 @@
 import React from 'react';
-import theoryData from '../../data/theory_curriculum.json';
+import theoryData from '../../../../data/lore/electrical-interview/theory_curriculum.json';
 import type { Curriculum } from '../types/theory';
 
 export const TheoryGuide: React.FC = () => {

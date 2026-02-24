@@ -6,7 +6,7 @@ import { ResultsView } from './components/ResultsView';
 import { Dashboard } from './components/Dashboard';
 import { TheoryGuide } from './components/TheoryGuide';
 import { calculateNextReview, scoreToPerformance } from './utils/srs';
-import questionsData from '../data/questions.json';
+import questionsData from '../../../data/lore/electrical-interview/questions.json';
 
 type AppState = 'setup' | 'interview' | 'results' | 'dashboard' | 'theory';
 
