@@ -1,4 +1,4 @@
-import type { Category } from '../types';
+import type { Category } from '../../../../service/learning/srs-engine/types';
 
 export const getRecommendation = (cat: Category): string => {
   switch (cat) {

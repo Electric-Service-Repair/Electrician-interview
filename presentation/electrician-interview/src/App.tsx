@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
-import type { Question, InterviewQuestion, Category, Difficulty, UserProgress, InterviewSession } from './types';
+import type { Question, InterviewQuestion, Category, Difficulty, UserProgress, InterviewSession } from '../../../service/learning/srs-engine/types';
 import { CategorySelector } from './components/CategorySelector';
 import { InterviewSimulator } from './components/InterviewSimulator';
 import { ResultsView } from './components/ResultsView';
 import { Dashboard } from './components/Dashboard';
-import { calculateNextReview, scoreToPerformance, sortQuestionsBySRS } from './utils/srs';
-import questionsData from '../data/questions.json';
+import { calculateNextReview, scoreToPerformance, sortQuestionsBySRS } from '../../../service/learning/srs-engine/srs';
+import questionsData from '../../../data/lore/electrical-interview/questions.json';
 
 type AppState = 'setup' | 'interview' | 'results' | 'dashboard';
 

@@ -1,4 +1,4 @@
-import type { InterviewSession } from '../types';
+import type { InterviewSession } from '../../../../service/learning/srs-engine/types';
 
 export const exportToCSV = (sessions: InterviewSession[]): void => {
   const headers = ['Date', 'Score', 'Duration (s)', 'Questions Count'];

@@ -1,5 +1,5 @@
 import React from 'react';
-import type { Category, Difficulty } from '../types';
+import type { Category, Difficulty } from '../../../../service/learning/srs-engine/types';
 import { CATEGORIES } from '../constants';
 
 interface CategorySelectorProps {

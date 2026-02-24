@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
 import { calculateNextReview, scoreToPerformance, sortQuestionsBySRS } from './srs.ts';
-import type { Question, UserProgress } from '../types.ts';
+import type { Question, UserProgress } from './types.ts';
 
 describe('srs', () => {
   describe('sortQuestionsBySRS', () => {

@@ -17,7 +17,7 @@
     "jsx": "react-jsx",
     "verbatimModuleSyntax": true
   },
-  "include": ["src"],
-  "exclude": ["src/**/*.test.ts"],
+  "include": ["presentation/electrician-interview/src", "service"],
+  "exclude": ["**/*.test.ts"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }

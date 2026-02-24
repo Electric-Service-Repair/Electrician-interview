@@ -1,5 +1,5 @@
 import React from 'react';
-import type { InterviewQuestion } from '../types';
+import type { InterviewQuestion } from '../../../../service/learning/srs-engine/types';
 import { CheckCircle, XCircle, ChevronRight, BookOpen } from 'lucide-react';
 
 interface ResultsViewProps {

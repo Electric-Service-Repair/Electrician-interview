@@ -1,4 +1,4 @@
-import type { InterviewSession, CategoryStat, Category } from '../types';
+import type { InterviewSession, CategoryStat, Category } from '../../../../service/learning/srs-engine/types';
 
 export const calculateCategoryStats = (sessions: InterviewSession[], categories: Category[]): CategoryStat[] => {
   return categories.map(cat => {

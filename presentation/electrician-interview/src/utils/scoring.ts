@@ -1,4 +1,4 @@
-import type { Question } from '../types';
+import type { Question } from '../../../../service/learning/srs-engine/types';
 
 export const calculateScore = (transcription: string, keywords: string[]): number => {
   if (!transcription) return 0;

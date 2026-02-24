@@ -1,5 +1,5 @@
 import React from 'react';
-import type { InterviewSession, UserProgress } from '../types';
+import type { InterviewSession, UserProgress } from '../../../../service/learning/srs-engine/types';
 import { CATEGORIES } from '../constants';
 import { calculateCategoryStats, getWeakAreas, getRecentSessions } from '../utils/analytics';
 import { getRecommendation } from '../utils/recommendations';

@@ -1,4 +1,4 @@
-import type { Question, UserProgress } from '../types';
+import type { Question, UserProgress } from './types';
 
 export const sortQuestionsBySRS = (
   questions: Question[],
