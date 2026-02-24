@@ -1,8 +1,43 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert';
-import { calculateCategoryStats } from './analytics.ts';
+import { calculateCategoryStats, getRecentSessions } from './analytics.ts';
 
 const MOCK_CATEGORIES = ['NEC code', 'theory', 'safety'] as any;
+
+describe('getRecentSessions', () => {
+  it('should return the most recent sessions up to the limit', () => {
+    const sessions = [
+      { id: '1', date: 100 },
+      { id: '2', date: 300 },
+      { id: '3', date: 200 },
+      { id: '4', date: 500 },
+      { id: '5', date: 400 },
+    ] as any;
+
+    const recent = getRecentSessions(sessions, 3);
+    assert.strictEqual(recent.length, 3);
+    assert.strictEqual(recent[0].id, '4');
+    assert.strictEqual(recent[1].id, '5');
+    assert.strictEqual(recent[2].id, '2');
+  });
+
+  it('should return all sessions if count is less than limit', () => {
+    const sessions = [
+      { id: '1', date: 100 },
+      { id: '2', date: 300 },
+    ] as any;
+
+    const recent = getRecentSessions(sessions, 5);
+    assert.strictEqual(recent.length, 2);
+    assert.strictEqual(recent[0].id, '2');
+    assert.strictEqual(recent[1].id, '1');
+  });
+
+  it('should handle empty sessions array', () => {
+    const recent = getRecentSessions([], 5);
+    assert.strictEqual(recent.length, 0);
+  });
+});
 
 describe('calculateCategoryStats', () => {
   it('should calculate stats correctly for a single session', () => {
