@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import type { Question, InterviewQuestion, Category, Difficulty } from '../types';
+import type { Question, InterviewQuestion } from '../types';
 import { useSpeechRecognition } from '../hooks/useSpeechRecognition';
 import { evaluateAnswer } from '../utils/scoring';
-import { Mic, MicOff, Play, SkipForward } from 'lucide-react';
+import { Mic, MicOff, SkipForward } from 'lucide-react';
 
 interface InterviewSimulatorProps {
   questions: Question[];
