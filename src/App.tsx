@@ -5,6 +5,7 @@ import { InterviewSimulator } from './components/InterviewSimulator';
 import { ResultsView } from './components/ResultsView';
 import { Dashboard } from './components/Dashboard';
 import { calculateNextReview, scoreToPerformance } from './utils/srs';
+import { isValidQuestionArray, isValidUserProgress, isValidInterviewSessions } from './utils/validation';
 import questionsData from '../data/questions.json';
 
 type AppState = 'setup' | 'interview' | 'results' | 'dashboard';
@@ -22,16 +23,39 @@ function App() {
   useEffect(() => {
     const savedProgress = localStorage.getItem('electrician-progress');
     if (savedProgress) {
-      setUserProgress(JSON.parse(savedProgress));
+      try {
+        const parsed = JSON.parse(savedProgress);
+        if (isValidUserProgress(parsed)) {
+          setUserProgress(parsed);
+        } else {
+          console.error('Invalid user progress data in localStorage');
+        }
+      } catch (e) {
+        console.error('Error parsing user progress data', e);
+      }
     }
     const savedSessions = localStorage.getItem('electrician-sessions');
     if (savedSessions) {
-      setSessions(JSON.parse(savedSessions));
+      try {
+        const parsed = JSON.parse(savedSessions);
+        if (isValidInterviewSessions(parsed)) {
+          setSessions(parsed);
+        } else {
+          console.error('Invalid interview sessions data in localStorage');
+        }
+      } catch (e) {
+        console.error('Error parsing interview sessions data', e);
+      }
     }
   }, []);
 
   const startInterview = () => {
-    const filtered = (questionsData as Question[]).filter(q =>
+    if (!isValidQuestionArray(questionsData)) {
+      console.error('Invalid questions data');
+      return;
+    }
+
+    const filtered = questionsData.filter(q =>
       selectedCategories.includes(q.category) && q.difficulty === selectedDifficulty
     );
 
