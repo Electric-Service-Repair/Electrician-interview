@@ -1,21 +1,28 @@
 import type { InterviewSession, CategoryStat, Category } from '../types';
 
 export const calculateCategoryStats = (sessions: InterviewSession[], categories: Category[]): CategoryStat[] => {
-  return categories.map(cat => {
-    let totalPoints = 0;
-    let count = 0;
+  const statsMap = new Map<Category, { totalPoints: number; count: number }>();
 
-    sessions.forEach(session => {
-      session.questions.forEach(q => {
-        if (q.category === cat) {
-          totalPoints += q.points;
-          count++;
-        }
-      });
+  // Initialize map with all categories to ensure they are all present in the result
+  categories.forEach(cat => {
+    statsMap.set(cat, { totalPoints: 0, count: 0 });
+  });
+
+  // Single pass through all sessions and questions
+  sessions.forEach(session => {
+    session.questions.forEach(q => {
+      const stat = statsMap.get(q.category);
+      if (stat) {
+        stat.totalPoints += q.points;
+        stat.count++;
+      }
     });
+  });
 
-    const average = count > 0 ? Math.round(totalPoints / count) : 0;
-    return { category: cat, average, count };
+  return categories.map(cat => {
+    const stat = statsMap.get(cat)!;
+    const average = stat.count > 0 ? Math.round(stat.totalPoints / stat.count) : 0;
+    return { category: cat, average, count: stat.count };
   });
 };
 
