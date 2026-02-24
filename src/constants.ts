@@ -1,4 +1,4 @@
-import type { Category } from './types';
+import type { Category, Difficulty } from './types';
 
 export const CATEGORIES: Category[] = [
   'NEC code',
@@ -10,3 +10,5 @@ export const CATEGORIES: Category[] = [
   'behavioral',
   'scenario'
 ];
+
+export const DIFFICULTIES: Difficulty[] = ['apprentice', 'journeyman', 'master'];
