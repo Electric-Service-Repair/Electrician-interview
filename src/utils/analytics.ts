@@ -24,5 +24,31 @@ export const getWeakAreas = (stats: CategoryStat[]): CategoryStat[] => {
 };
 
 export const getRecentSessions = (sessions: InterviewSession[], limit: number = 10): InterviewSession[] => {
-  return [...sessions].sort((a, b) => b.date - a.date).slice(0, limit);
+  if (limit <= 0) return [];
+
+  const result: InterviewSession[] = [];
+
+  for (const session of sessions) {
+    if (result.length < limit) {
+      result.push(session);
+      if (result.length === limit) {
+        result.sort((a, b) => b.date - a.date);
+      }
+    } else if (session.date > result[limit - 1].date) {
+      result[limit - 1] = session;
+      // Bubble up the new session to its correct sorted position
+      for (let i = result.length - 1; i > 0 && result[i].date > result[i - 1].date; i--) {
+        const temp = result[i];
+        result[i] = result[i - 1];
+        result[i - 1] = temp;
+      }
+    }
+  }
+
+  // Ensure it's sorted if we didn't reach the limit
+  if (result.length > 0 && result.length < limit) {
+    result.sort((a, b) => b.date - a.date);
+  }
+
+  return result;
 };
