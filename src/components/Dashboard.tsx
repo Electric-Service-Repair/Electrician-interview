@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import type { InterviewSession, UserProgress } from '../types';
 import { CATEGORIES } from '../constants';
 import { calculateCategoryStats, getWeakAreas, getRecentSessions } from '../utils/analytics';
@@ -13,9 +13,9 @@ interface DashboardProps {
 
 export const Dashboard: React.FC<DashboardProps> = ({ sessions, userProgress }) => {
   // 1. Data Processing Logic
-  const categoryStats = calculateCategoryStats(sessions, CATEGORIES);
-  const weakAreas = getWeakAreas(categoryStats);
-  const recentSessions = getRecentSessions(sessions);
+  const categoryStats = useMemo(() => calculateCategoryStats(sessions, CATEGORIES), [sessions]);
+  const weakAreas = useMemo(() => getWeakAreas(categoryStats), [categoryStats]);
+  const recentSessions = useMemo(() => getRecentSessions(sessions), [sessions]);
 
   const handleExport = () => {
     exportToCSV(sessions);
